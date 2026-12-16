@@ -26,16 +26,6 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          // Also mirror static build into docs/ for direct GitHub Pages deployment (Branch: main, Folder: /docs)
-          const docsDir = path.resolve(__dirname, 'docs');
-          if (fs.existsSync(distDir)) {
-            fs.rmSync(docsDir, {recursive: true, force: true});
-            fs.cpSync(distDir, docsDir, {
-              recursive: true,
-              force: true,
-              filter: (src) => !src.includes(`${path.sep}assets${path.sep}aistudio`),
-            });
-          }
         },
       },
     ],
